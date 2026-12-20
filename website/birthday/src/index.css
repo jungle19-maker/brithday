@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Pacifico', cursive;
+    --font-hand: 'Dancing Script', cursive;
+    --font-script: 'Great Vibes', cursive;
+    --font-body: 'Poppins', sans-serif;
+    --font-round: 'Fredoka', sans-serif;
+    --font-fun: 'Baloo 2', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    background-color: #120826;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom rainbow text animation */
+.rainbow-text {
+  background: linear-gradient(
+    90deg,
+    #ff4d94 0%,
+    #ff9f1c 18%,
+    #ffe66d 35%,
+    #2ec4b6 52%,
+    #38bdf8 68%,
+    #a855f7 85%,
+    #ff4d94 100%
+  );
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowShift 6s ease infinite;
+}
+
+@keyframes rainbowShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Glossy glassmorphism surface */
+.glass-premium {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    0 20px 50px rgba(15, 10, 40, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55);
+}
+
+.glass-light {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.44) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    0 18px 40px rgba(139, 92, 246, 0.14),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+/* Heart-shaped image clip-path */
+.clip-heart {
+  clip-path: path(
+    'M 140 248 C 140 248 20 170 20 88 C 20 44 54 14 94 14 C 118 14 134 28 140 42 C 146 28 162 14 186 14 C 226 14 260 44 260 88 C 260 170 140 248 140 248 Z'
+  );
+}
+
+/* 3D Envelope triangular flap */
+.clip-envelope-flap {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Perspective helpers for 3D cubes & flip cards */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #140a2a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff4d94, #fbbf24, #38bdf8, #a855f7);
+  border-radius: 9999px;
+}
+
+/* Respect accessibility reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rainbow-text,
+  .animate-bounce,
+  .animate-pulse,
+  .animate-spin,
+  .animate-float-slow,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+}
+
+body.reduce-motion * {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
